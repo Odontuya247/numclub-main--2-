@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUM.Clubs</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter">
+    <link rel="stylesheet" href="style/all.css">
+    
+</head>
+<body>
+    <nc-header></nc-header>
+
+    <div id="app"></div>
+
+    <nc-footer></nc-footer>
+
+    <script src="main.js"></script>
+    
+    <script type="module">
+        try {
+            console.log('index.html: importing router.js');
+            await import('./js/router.js');
+            console.log('index.html: router imported, Router =', window.Router);
+            if (window.Router && typeof window.Router.init === 'function') {
+                window.Router.init('#app');
+                console.log('index.html: Router.init called');
+            } else {
+                console.error('index.html: Router is not available after import');
+            }
+        } catch (err) {
+            console.error('index.html: error importing/initializing Router', err);
+        }
+    </script>
+</body>
+</html>
